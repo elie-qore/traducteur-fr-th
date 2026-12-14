@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FR ⇄ TH</string>
+    <string name="title_activity_main">FR ⇄ TH</string>
+    <string name="package_name">com.traducteur.frth</string>
+    <string name="custom_url_scheme">com.traducteur.frth</string>
+</resources>

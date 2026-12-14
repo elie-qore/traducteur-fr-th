@@ -1,0 +1,8 @@
+{
+  "appId": "com.traducteur.frth",
+  "appName": "FR ⇄ TH",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

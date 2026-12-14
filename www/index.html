@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FR ⇄ TH" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Traducteur FR ⇄ TH</title>
+</head>
+<body>
+  <header>
+    <h1>FR <span>⇄</span> TH</h1>
+    <button id="btn-settings" class="icon-btn" aria-label="Réglages">⚙︎</button>
+  </header>
+
+  <main id="conversation" aria-live="polite">
+    <div class="empty" id="empty">
+      <p>Appuie sur <strong>🇫🇷 Je parle</strong> et parle en français : la traduction est dite en thaï dès que tu as fini ta phrase.</p>
+      <p>Appuie sur <strong>🇹🇭 พูดภาษาไทย</strong> pour que ton interlocuteur parle en thaï : tu entendras le français.</p>
+    </div>
+  </main>
+
+  <div id="status" class="status hidden"></div>
+
+  <footer>
+    <button id="btn-conv" class="conv-btn">
+      <span class="label">💬 Mode conversation</span>
+      <span class="sub">Écoute en continu · français ⇄ ไทย · appuie pour arrêter</span>
+    </button>
+    <button id="btn-fr" class="mic mic-fr" data-dir="fr-th">
+      <span class="flag">🇫🇷</span>
+      <span class="label">Je parle</span>
+      <span class="sub">Français → ไทย</span>
+    </button>
+    <button id="btn-th" class="mic mic-th" data-dir="th-fr">
+      <span class="flag">🇹🇭</span>
+      <span class="label">พูดภาษาไทย</span>
+      <span class="sub">ไทย → Français</span>
+    </button>
+  </footer>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Réglages</h2>
+
+      <label>Clé API Google (Gemini)
+        <input id="api-key" type="password" autocomplete="off" placeholder="Colle ta clé Google ici" />
+        <small>Gratuite sur aistudio.google.com. Stockée uniquement sur ce téléphone.</small>
+      </label>
+
+      <label>Particule de politesse en thaï
+        <select id="particle">
+          <option value="ครับ">ครับ (khrap — locuteur homme)</option>
+          <option value="ค่ะ">ค่ะ (kha — locutrice femme)</option>
+          <option value="">Aucune</option>
+        </select>
+      </label>
+
+      <label>Voix pour le thaï
+        <select id="voice-th"></select>
+      </label>
+
+      <label>Voix pour le français
+        <select id="voice-fr"></select>
+      </label>
+
+      <div class="actions">
+        <button type="button" id="btn-clear" class="secondary">Effacer l'historique</button>
+        <button value="save" class="primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
